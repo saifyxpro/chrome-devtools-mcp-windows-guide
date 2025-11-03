@@ -1,19 +1,21 @@
-# Chrome DevTools MCP — Windows Setup for Codex
+# Chrome DevTools MCP — Windows Setup Guide
 
-A comprehensive guide for setting up chrome-devtools-mcp on Windows, specifically configured for Codex IDE and other AI coding assistants. This repository provides scripts, configuration examples, and detailed instructions to get Chrome browser automation working reliably on Windows environments.
+A comprehensive Windows setup guide for chrome-devtools-mcp with support for all major AI coding assistants including Codex, Cursor, Windsurf, Continue.dev, Cline, Zed, Visual Studio, GitHub Copilot, and more. This repository provides PowerShell scripts, configuration examples, and detailed troubleshooting to get Chrome browser automation working reliably on Windows 10/11.
 
 ## What is chrome-devtools-mcp?
 
-chrome-devtools-mcp is a Model Context Protocol (MCP) server that enables AI coding assistants to control Chrome browser instances. It allows your AI assistant to navigate websites, inspect DOM elements, take screenshots, and interact with web pages programmatically.
+chrome-devtools-mcp is a Model Context Protocol (MCP) server that enables AI coding assistants to control Chrome browser instances. It allows your AI assistant to navigate websites, inspect DOM elements, take screenshots, interact with web pages, and analyze performance programmatically.
+
+**Works with:** Codex, Cursor, Windsurf, Continue.dev, Cline, Zed Editor, Visual Studio, GitHub Copilot, JetBrains AI Assistant, and any other MCP-compatible coding assistant.
 
 ## Prerequisites
 
 Before you begin, ensure you have the following installed on your Windows system:
 
-- Node.js (version 16 or higher) - Download from https://nodejs.org/
+- Node.js (version 20.19 or higher) - Download from https://nodejs.org/
 - npm (comes with Node.js)
-- Google Chrome browser
-- Codex IDE, Cursor, Windsurf, or any other MCP-compatible coding assistant
+- Google Chrome browser (latest stable version)
+- Any MCP-compatible AI coding assistant (Codex, Cursor, Windsurf, VS Code with Continue/Cline, etc.)
 - PowerShell 5.1 or higher (included with Windows 10/11)
 
 ## Installation
@@ -91,7 +93,7 @@ You should see a JSON response with browser version information.
 
 ### Using the Automated Scripts
 
-This repository includes PowerShell scripts to simplify the setup process:
+This repository includes PowerShell scripts to simplify Chrome setup:
 
 1. **Headful mode** (recommended for sites with anti-bot protection):
    ```powershell
@@ -103,12 +105,12 @@ This repository includes PowerShell scripts to simplify the setup process:
    .\scripts\Start-ChromeMCP.ps1
    ```
 
-3. **Configure Codex automatically**:
+3. **Configure your IDE automatically** (supports Codex and compatible IDEs):
    ```powershell
    .\scripts\Make-Config.ps1
    ```
 
-### Manual Configuration
+### Manual Configuration by IDE
 
 #### For Codex IDE (Official Method)
 
@@ -145,13 +147,61 @@ startup_timeout_ms = 20000
 
 For connecting to a manually started Chrome instance, add `--browser-url=http://localhost:9222` to the args.
 
+#### For Cursor IDE
+
+**Quick Install:**
+```powershell
+# Use Cursor's one-click install from official repo
+# Or configure manually in Settings > MCP
+```
+
+Copy the example configuration:
+```powershell
+Copy-Item .\examples\config.cursor.toml $env:USERPROFILE\.cursor\config.toml
+```
+
+#### For Windsurf IDE
+
+Copy the example configuration:
+```powershell
+Copy-Item .\examples\config.windsurf.toml $env:USERPROFILE\.windsurf\mcp_config.toml
+```
+
+#### For VS Code Extensions (Continue.dev, Cline)
+
+**Continue.dev:**
+```powershell
+Copy-Item .\examples\config.continue.json $env:USERPROFILE\.continue\config.json
+```
+
+**Cline:**
+```powershell
+Copy-Item .\examples\config.cline.json $env:USERPROFILE\.cline\mcp_settings.json
+```
+
+**Or use VS Code Settings UI:**
+- Open Settings (Ctrl+,)
+- Search for your extension's MCP settings
+- Add chrome-devtools-mcp server configuration
+
+#### For Zed Editor
+
+Copy the example configuration:
+```powershell
+Copy-Item .\examples\config.zed.json $env:APPDATA\Zed\settings.json
+```
+
 #### For Other IDEs
 
-See the `examples/` directory for IDE-specific configuration files and setup guides.
+See the `examples/` directory for additional IDE-specific configurations:
+- Visual Studio
+- GitHub Copilot / VS Code
+- JetBrains AI Assistant & Junie
+- And more...
 
 ## Usage Examples
 
-Once configured, you can ask your AI assistant to perform browser automation tasks:
+Once configured in your AI coding assistant, you can use commands like:
 
 **Example 1: Open a URL and inspect elements**
 ```
@@ -168,10 +218,17 @@ Navigate to https://news.ycombinator.com and count how many links are on the pag
 Open https://github.com and take a screenshot of the homepage
 ```
 
-**Example 4: Inspect specific elements**
+**Example 4: Performance analysis**
+```
+Check the performance of https://developers.chrome.com
+```
+
+**Example 5: Inspect specific elements**
 ```
 Go to https://www.wikipedia.org and inspect the search input field
 ```
+
+These examples work with any MCP-compatible AI assistant: Codex, Cursor, Windsurf, Continue.dev, Cline, and others.
 
 ## Important Notes
 
@@ -322,24 +379,33 @@ Configuration may vary slightly by editor. Refer to `docs/USAGE.md` and `example
 
 ## Contributing
 
-Contributions are welcome. If you encounter issues or have improvements:
+Contributions are welcome! If you encounter issues or have improvements:
 
 1. Fork the repository
 2. Create a feature branch
 3. Submit a pull request with a clear description of changes
 
-Please ensure all scripts and configurations are tested on Windows 10/11 before submitting.
+Please ensure all scripts and configurations are tested on Windows 10/11 with multiple IDEs before submitting.
+
+### Areas for Contribution:
+
+- Additional IDE configurations
+- Improved PowerShell scripts
+- Better troubleshooting documentation
+- Translation to other languages
+- Bug fixes and performance improvements
 
 ## Issues
 
 If you encounter problems:
 
-1. Check the troubleshooting section in `docs/USAGE.md`
+1. Check the troubleshooting section in `docs/TROUBLESHOOTING.md`
 2. Search existing issues on GitHub
 3. Create a new issue with detailed information:
    - Windows version
    - Node.js version
    - Chrome version
+   - IDE/coding assistant name and version
    - Error messages or logs
 
 ## License
@@ -348,4 +414,8 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## Acknowledgments
 
-Built for the chrome-devtools-mcp package by the MCP community. Special thanks to all contributors working to make browser automation accessible on Windows platforms.
+Built for the chrome-devtools-mcp package by the MCP community. Special thanks to:
+- The Chrome DevTools team at Google
+- All contributors working to make browser automation accessible on Windows
+- The MCP community for supporting multiple AI coding assistants
+- Contributors to Codex, Cursor, Windsurf, Continue.dev, Cline, and other AI coding tools
