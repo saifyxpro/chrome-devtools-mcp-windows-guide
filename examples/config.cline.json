@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "_comment": "OPTION 1: Using npx (RECOMMENDED - Official Method)",
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--browser-url=http://localhost:9222"
+      ]
+    }
+  },
+  "_comment_alt": "OPTION 2: Using global installation - Replace chrome-devtools object with:",
+  "_alternative_config": {
+    "chrome-devtools": {
+      "command": "C:\\Users\\<YOUR_USER>\\AppData\\Roaming\\npm\\chrome-devtools-mcp.cmd",
+      "args": [
+        "--browser-url=http://localhost:9222"
+      ],
+      "env": {
+        "SystemRoot": "C:\\Windows",
+        "PROGRAMFILES": "C:\\Program Files"
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+# Headful Chrome Configuration for Codex IDE
+#
+# This configuration launches Chrome with a visible window (headful mode).
+# Use this mode when working with websites that have anti-bot protection
+# like Cloudflare, reCAPTCHA, or other verification systems.
+#
+# INSTALLATION:
+# Option 1: Use Codex CLI (recommended):
+#   codex mcp add chrome-devtools -- npx chrome-devtools-mcp@latest
+#
+# Option 2: Copy this file manually to:
+#   %USERPROFILE%\.codex\config.toml
+#
+# Official Codex MCP Guide:
+# https://github.com/openai/codex/blob/main/docs/advanced.md#model-context-protocol-mcp
+
+# Acknowledge Windows setup requirements
+windows_wsl_setup_acknowledged = true
+
+# AI model configuration
+model = "gpt-5-codex"
+model_reasoning_effort = "low"
+
+# MCP server configuration for chrome-devtools
+[mcp_servers."chrome-devtools"]
+
+# OPTION 1: Using npx (RECOMMENDED - Official Method)
+# This ensures you always use the latest version without global installation
+# For Windows 11, use cmd wrapper as recommended by official docs
+command = "cmd"
+args = [
+    "/c",
+    "npx",
+    "-y",
+    "chrome-devtools-mcp@latest",
+    "--browser-url=http://localhost:9222"
+]
+
+# OPTION 2: Using npx directly (Alternative on some Windows setups)
+# Uncomment the lines below and comment out OPTION 1 if cmd wrapper doesn't work
+# command = "npx"
+# args = ["-y", "chrome-devtools-mcp@latest", "--browser-url=http://localhost:9222"]
+
+# OPTION 3: Using global installation (Alternative Method)
+# Uncomment the lines below and comment out OPTION 1 if you installed globally
+# Replace <YOUR_USER> with your Windows username
+# command = "C:\\Users\\<YOUR_USER>\\AppData\\Roaming\\npm\\chrome-devtools-mcp.cmd"
+# args = ["--browser-url=http://localhost:9222"]
+
+# Timeout for server startup (20 seconds recommended for Windows 11)
+startup_timeout_ms = 20000
+
+# Environment variables for Windows (required for proper Chrome detection)
+env = { SystemRoot = "C:\\Windows", PROGRAMFILES = "C:\\Program Files" }
+
+# Additional notes:
+# - To use this config, start Chrome manually before using Codex:
+#   "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="%TEMP%\chrome-profile-stable"
+#
+# - Or use the provided script:
+#   .\scripts\Start-Chrome-Debug.ps1
+#
+# - Verify connection by visiting:
+#   http://localhost:9222/json/version
+#
+# - Test with Codex prompt:
+#   "Check the performance of https://developers.chrome.com"
+#
+# - Chrome will NOT start automatically when using --browser-url
+#   The MCP server only auto-starts Chrome when NOT using --browser-url option
+
+# Additional notes:
+# - Start Chrome manually before using this configuration:
+#   & "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir=C:\chrome-debug
+#
+# - Or use the provided script:
+#   .\scripts\Start-Chrome-Debug.ps1
+#
+# - Verify connection by visiting:
+#   http://localhost:9222/json/version

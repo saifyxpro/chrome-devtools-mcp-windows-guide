@@ -1,0 +1,49 @@
+# Cursor IDE Configuration for chrome-devtools-mcp
+#
+# Cursor uses a similar TOML configuration format to Codex.
+# Configuration file location:
+#   Windows: %USERPROFILE%\.cursor\config.toml
+#   or: %APPDATA%\Cursor\User\globalStorage\config.toml
+#
+# IMPORTANT: Replace <YOUR_USER> with your actual Windows username.
+# To find your username: echo $env:USERNAME
+#
+# After editing, copy this file to the Cursor config directory.
+
+# Cursor-specific settings
+windows_wsl_setup_acknowledged = true
+
+# Model configuration (adjust based on your Cursor subscription)
+model = "gpt-4"
+model_reasoning_effort = "medium"
+
+# MCP server configuration for chrome-devtools
+[mcp_servers."chrome-devtools"]
+
+# OPTION 1: Using npx (RECOMMENDED - Official Method)
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest", "--browser-url=http://localhost:9222"]
+
+# OPTION 2: Using global installation (Alternative Method)
+# Uncomment and replace <YOUR_USER> with your Windows username
+# command = "C:\\Users\\<YOUR_USER>\\AppData\\Roaming\\npm\\chrome-devtools-mcp.cmd"
+# args = ["--browser-url=http://localhost:9222"]
+
+# Startup timeout (increase if connection fails)
+startup_timeout_ms = 30000
+
+# Environment variables
+env = { SystemRoot = "C:\\Windows", PROGRAMFILES = "C:\\Program Files" }
+
+# Additional Cursor-specific MCP settings (if applicable)
+[mcp_settings]
+auto_retry = true
+retry_count = 3
+
+# Notes:
+# 1. Start Chrome before using Cursor:
+#    .\scripts\Start-Chrome-Debug.ps1
+#
+# 2. Restart Cursor after updating this config
+#
+# 3. Verify in Cursor settings that MCP is enabled

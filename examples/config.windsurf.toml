@@ -1,0 +1,47 @@
+# Windsurf IDE Configuration for chrome-devtools-mcp
+#
+# Windsurf IDE MCP server configuration.
+# Configuration file location:
+#   Windows: %USERPROFILE%\.windsurf\mcp_config.toml
+#   or: %APPDATA%\Windsurf\config.toml
+#
+# Check Windsurf documentation for the exact config location.
+#
+# IMPORTANT: Replace <YOUR_USER> with your actual Windows username.
+# To find your username: echo $env:USERNAME
+
+# Windsurf settings
+windows_wsl_setup_acknowledged = true
+
+# Model configuration
+model = "gpt-4"
+model_reasoning_effort = "low"
+
+# MCP server configuration for chrome-devtools
+[mcp_servers."chrome-devtools"]
+
+# OPTION 1: Using npx (RECOMMENDED - Official Method)
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest", "--browser-url=http://localhost:9222"]
+
+# OPTION 2: Using global installation (Alternative Method)
+# Uncomment and replace <YOUR_USER> with your Windows username
+# command = "C:\\Users\\<YOUR_USER>\\AppData\\Roaming\\npm\\chrome-devtools-mcp.cmd"
+# args = ["--browser-url=http://localhost:9222"]
+
+# Timeout configuration
+startup_timeout_ms = 30000
+
+# Environment variables
+env = { SystemRoot = "C:\\Windows", PROGRAMFILES = "C:\\Program Files" }
+
+# Windsurf-specific settings (adjust as needed)
+[windsurf]
+mcp_enabled = true
+debug_mode = false
+
+# Setup instructions:
+# 1. Copy this file to Windsurf config directory
+# 2. Replace <YOUR_USER> with your Windows username
+# 3. Start Chrome with debugging: .\scripts\Start-Chrome-Debug.ps1
+# 4. Restart Windsurf IDE

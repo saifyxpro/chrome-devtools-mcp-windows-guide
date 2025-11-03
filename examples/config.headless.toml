@@ -1,0 +1,84 @@
+# Headless Chrome Configuration for Codex IDE
+#
+# This configuration launches Chrome in headless mode (no visible window).
+# Use this mode for automated tasks on websites without anti-bot protection.
+#
+# WARNING: Many modern websites detect headless browsers and may block access.
+# If you encounter issues, use config.headful.toml instead.
+#
+# INSTALLATION:
+# Option 1: Use Codex CLI (recommended):
+#   codex mcp add chrome-devtools -- npx chrome-devtools-mcp@latest
+#
+# Option 2: Copy this file manually to:
+#   %USERPROFILE%\.codex\config.toml
+#
+# Official Codex MCP Guide:
+# https://github.com/openai/codex/blob/main/docs/advanced.md#model-context-protocol-mcp
+
+# Acknowledge Windows setup requirements
+windows_wsl_setup_acknowledged = true
+
+# AI model configuration
+model = "gpt-5-codex"
+model_reasoning_effort = "low"
+
+# MCP server configuration for chrome-devtools
+[mcp_servers."chrome-devtools"]
+
+# OPTION 1: Using cmd wrapper (RECOMMENDED for Windows 11 - Official Method)
+command = "cmd"
+args = [
+    "/c",
+    "npx",
+    "-y",
+    "chrome-devtools-mcp@latest",
+    "--headless=true",
+    "--isolated=true"
+]
+
+# OPTION 2: Using npx directly (Alternative)
+# Uncomment and comment out OPTION 1 if cmd wrapper causes issues
+# command = "npx"
+# args = ["-y", "chrome-devtools-mcp@latest", "--headless=true", "--isolated=true"]
+
+# OPTION 3: Using global installation (Alternative Method)
+# Uncomment and replace <YOUR_USER> with your Windows username
+# command = "C:\\Users\\<YOUR_USER>\\AppData\\Roaming\\npm\\chrome-devtools-mcp.cmd"
+# args = ["--headless=true", "--isolated=true"]
+
+# Timeout for server startup (20 seconds recommended for Windows 11)
+startup_timeout_ms = 20000
+
+# Environment variables for Windows (required)
+env = { SystemRoot = "C:\\Windows", PROGRAMFILES = "C:\\Program Files" }
+
+# Additional notes:
+# - This configuration automatically manages Chrome in headless mode
+# - No manual Chrome startup required (MCP server will auto-start Chrome)
+# - The browser starts automatically when Codex first uses a Chrome tool
+# - Use .\scripts\Start-ChromeMCP.ps1 for manual headless setup with --browser-url
+# - Test sites may block headless browsers
+# - Switch to headful mode (config.headful.toml) if you encounter Cloudflare or CAPTCHA
+#
+# - Test with Codex prompt:
+#   "Check the performance of https://developers.chrome.com"
+#
+# - The --isolated=true flag creates a temporary user data directory
+#   that is automatically cleaned up after the browser closes
+
+# Alternative configuration: Connect to manually started Chrome
+# If you want to start Chrome yourself and attach the MCP server to it,
+# comment out the args line above and uncomment this instead:
+#
+# args = ["--browser-url", "http://localhost:9222", "--isolated=true"]
+#
+# Then start Chrome manually with:
+#   & "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir=C:\chrome-debug --headless=new
+
+# Additional notes:
+# - This configuration automatically manages Chrome in headless mode
+# - No manual Chrome startup required (unlike headful mode)
+# - Use .\scripts\Start-ChromeMCP.ps1 for automated headless setup
+# - Test sites may block headless browsers
+# - Switch to headful mode if you encounter Cloudflare or CAPTCHA challenges

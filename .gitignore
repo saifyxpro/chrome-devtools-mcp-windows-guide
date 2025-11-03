@@ -1,0 +1,40 @@
+# Windows and Node.js artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Chrome debugging artifacts
+# Note: C:\chrome-debug is created by our scripts
+# We don't track it in git but mention it here for reference
+*.crx
+*.pem
+
+# Logs
+*.log
+logs/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.bak
+*.cache
+temp/
+tmp/
+
+# Local configuration overrides
+config.local.toml
+.env
+.env.local
